@@ -5,10 +5,12 @@
 #
 
 # Security - must be defined before including BoardConfig-common.mk
-BOOT_SECURITY_PATCH := 2026-08-05
+BOOT_SECURITY_PATCH := 2026-12-05
 VENDOR_SECURITY_PATCH := $(BOOT_SECURITY_PATCH)
 
 # Kernel
+BOARD_BOOTCONFIG += androidboot.load_modules_parallel=true
+
 BOARD_KERNEL_CMDLINE += \
     fips140.load_sequential=1 \
     exynos_drm.load_sequential=1 \

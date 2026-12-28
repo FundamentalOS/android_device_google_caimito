@@ -38,6 +38,7 @@ PRODUCT_PACKAGES += \
     TeleServiceOverlayVendorCaimito
 
 PRODUCT_PACKAGES += \
+    DeviceAsWebcamKomodo \
     DMServiceOverlayVendorKomodo \
     FrameworkResOverlayVendorKomodo \
     PixelDisplayServiceOverlayProductKomodo \
@@ -51,6 +52,14 @@ PRODUCT_PACKAGES += \
     ApertureOverlayKomodo
 
 # PowerShare
+
+# Preinstalled packages
+PRODUCT_COPY_FILES += \
+    $(DEVICE_PATH)/sysconfig/preinstalled-packages-prebuilt-product.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/sysconfig/preinstalled-packages-prebuilt-product.xml \
+    $(DEVICE_PATH)/sysconfig/preinstalled-packages-prebuilt-system_ext.xml:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/sysconfig/preinstalled-packages-prebuilt-system_ext.xml
+
+PRODUCT_COPY_FILES += \
+    $(DEVICE_PATH)/sysconfig/preinstalled-packages-prebuilt-thermometer-product.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/sysconfig/preinstalled-packages-prebuilt-thermometer-product.xml
 
 # Properties
 TARGET_PRODUCT_PROP += $(DEVICE_PATH)/$(DEVICE_CODENAME)/product.prop
