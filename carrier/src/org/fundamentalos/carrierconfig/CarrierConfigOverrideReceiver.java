@@ -96,7 +96,9 @@ public class CarrierConfigOverrideReceiver extends BroadcastReceiver {
                 config.getBoolean(CarrierConfigManager.KEY_CARRIER_VOLTE_AVAILABLE_BOOL, false)
                 && !config.getBoolean(
                         CarrierConfigManager.KEY_CARRIER_VOLTE_PROVISIONING_REQUIRED_BOOL, true);
-        return nrOk && volteOk;
+        final boolean wfcOk =
+                config.getBoolean(CarrierConfigManager.KEY_CARRIER_WFC_IMS_AVAILABLE_BOOL, false);
+        return nrOk && volteOk && wfcOk;
     }
 
     private static boolean contains(int[] array, int value) {
