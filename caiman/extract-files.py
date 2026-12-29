@@ -46,7 +46,27 @@ lib_fixups: lib_fixups_user_type = {
     ): lib_fixup_vendor_suffix,
 }
 
+# Google only ships an IMS APN for China Telecom Macau, which also covers the
+# China Telecom Hong Kong SIMs using 455-07, so they have no mobile data. The
+# APNs come from here and not from apns-conf.xml. This is a serialized
+# CarrierSettings message with the CTNET and CTWAP entries of apns-conf.xml;
+# protobuf merges it with the message that it is appended to.
+CT_MO_APNS = (
+    b'\x1a]\x12\x1c\n\x05CTNET\x12\x05ctnet\x18\x01\x18\t\x18\x03\x18\x0bP\x03p\x02x\x02\x12=\n\x05CTWA'
+    b'P\x12\x05ctwap\x18\x02P\x03Z\x15http://mmsc.vnet.mobib\n10.'
+    b'0.0.200j\x0280p\x02x\x02'
+)
+
+
+def blob_fixup_append_apns(ctx, file, file_path: str, apns: bytes, *args, **kwargs):
+    with open(file_path, 'rb+') as f:
+        if apns not in f.read():
+            f.write(apns)
+
+
 blob_fixups: blob_fixups_user_type = {
+    'product/etc/CarrierSettings/ct_mo.pb': blob_fixup()
+        .call(blob_fixup_append_apns, CT_MO_APNS),
     'product/etc/felica/common.cfg': blob_fixup()
         .patch_file('osaifu-keitai.patch'),
     'vendor/etc/init/init.modem_logging_control.rc': blob_fixup()
